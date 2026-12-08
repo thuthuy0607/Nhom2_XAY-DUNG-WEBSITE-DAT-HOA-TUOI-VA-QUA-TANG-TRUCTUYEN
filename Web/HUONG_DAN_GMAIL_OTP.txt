@@ -1,0 +1,36 @@
+HUONG DAN BAT GUI OTP THAT QUA GMAIL SMTP
+
+1. Mo Google Account > Security, bat 2-Step Verification.
+2. Tao App Password tai https://myaccount.google.com/apppasswords.
+   Dung App Password 16 ky tu, khong dung mat khau Gmail dang nhap.
+3. Mo file .env trong may cua ban va thay cac dong MAIL_* bang:
+
+MAIL_MAILER=smtp
+MAIL_SCHEME=null
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=your-gmail@gmail.com
+MAIL_PASSWORD=your-16-character-app-password
+MAIL_FROM_ADDRESS=your-gmail@gmail.com
+MAIL_FROM_NAME="${APP_NAME}"
+
+Thay your-gmail@gmail.com bang Gmail gui thu va nhap App Password 16 ky tu vao MAIL_PASSWORD (bo khoang trang).
+MAIL_USERNAME va MAIL_FROM_ADDRESS nen la cung mot Gmail.
+
+4. Luu .env, mo Terminal tai thu muc du an va chay:
+   php artisan optimize:clear
+   php artisan config:clear
+   php artisan serve
+
+5. Mo http://127.0.0.1:8000/forgot-password, nhap email da dang ky trong website.
+   Kiem tra Inbox, Spam/Junk. Email OTP co hieu luc 10 phut, chi dung mot lan.
+
+Neu gui that that bai:
+- Kiem tra Gmail da bat xac minh 2 buoc va App Password con dung.
+- Kiem tra may co ket noi Internet va khong chan ket noi SMTP cong 587.
+- Xem storage/logs/laravel.log de doc loi SMTP.
+- Dam bao MAIL_MAILER=smtp, khong phai log.
+
+BAO MAT:
+- Khong chia se App Password, khong commit file .env len Git, khong gui .env cho nguoi khac.
+- Ban ZIP nay khong kem file .env de tranh lo thong tin dang nhap va ket noi database.
